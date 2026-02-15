@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bez∅pasno 13.1 CLEAN</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#000;
+    color:#fff;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* Фон линии */
+body::before{
+    content:"";
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:repeating-linear-gradient(
+        90deg,
+        #00ffcc22 0px,
+        #00ffcc22 1px,
+        transparent 1px,
+        transparent 60px
+    );
+    animation:moveBg 10s linear infinite;
+    z-index:-1;
+}
+
+@keyframes moveBg{
+    from{transform:translateX(0);}
+    to{transform:translateX(-60px);}
+}
+
+/* Заголовок */
+h1{
+    margin-top:100px;
+    font-size:50px;
+    color:#00ffcc;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{text-shadow:0 0 10px #00ffcc;}
+    50%{text-shadow:0 0 30px #00ffcc;}
+}
+
+.version{
+    font-size:12px;
+    letter-spacing:4px;
+    opacity:0.5;
+    margin-bottom:20px;
+}
+
+/* Карточки */
+.packages{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    padding:50px 20px;
+}
+
+.card{
+    width:260px;
+    padding:30px;
+    border-radius:20px;
+    background:#050505;
+    border:1px solid #111;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px) scale(1.03);
+    border:1px solid #00ffcc;
+    box-shadow:0 0 30px #00ffcc33;
+}
+
+.card.active{
+    border:1px solid #00ffcc;
+    box-shadow:0 0 35px #00ffcc66;
+}
+
+.price{
+    margin-top:15px;
+    font-size:22px;
+    color:#00ffcc;
+}
+
+/* Блок оплаты */
+.payment{
+    margin-top:40px;
+    display:none;
+    animation:fade 0.5s ease;
+}
+
+.payment.active{
+    display:block;
+}
+
+.payment h2{
+    color:#00ffcc;
+    margin-bottom:10px;
+}
+
+a{
+    color:#00ffcc;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(15px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>bez∅pasno</h1>
+<div class="version">13.1 CLEAN</div>
+
+<div class="packages">
+
+    <div class="card" onclick="selectPackage(this,70)">
+        ❤️ 250 сердец
+        <div class="price">70₽</div>
+    </div>
+
+    <div class="card" onclick="selectPackage(this,250)">
+        ❤️ 800 сердец
+        <div class="price">250₽</div>
+    </div>
+
+    <div class="card" onclick="selectPackage(this,1000)">
+        ❤️ 2800 сердец
+        <div class="price">1000₽</div>
+    </div>
+
+    <div class="card" onclick="selectPackage(this,5000)">
+        ❤️ 14000 сердец
+        <div class="price">5000₽</div>
+    </div>
+
+</div>
+
+<div class="payment" id="payment">
+    <h2 id="selectedPrice"></h2>
+    <p>По поводу оплаты писать: 
+       <a href="https://t.me/Xzxwes" target="_blank">@Xzxwes</a>
+    </p>
+</div>
+
+<script>
+function selectPackage(element, price){
+    document.querySelectorAll(".card").forEach(card=>{
+        card.classList.remove("active");
+    });
+
+    element.classList.add("active");
+
+    document.getElementById("payment").classList.add("active");
+    document.getElementById("selectedPrice").innerText =
+        "К оплате: " + price + "₽";
+}
+</script>
+
+</body>
+</html>
